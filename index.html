@@ -23,6 +23,34 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Modo Tela Cheia Ajustada no Desktop (>= 1024px, slide único): zero rolagem vertical sem perder qualidade */
+    @media screen and (min-width: 1024px) {
+      body.desktop-fit {
+        height: 100vh;
+        overflow: hidden;
+      }
+      body.desktop-fit main {
+        max-width: none !important;
+        width: 100% !important;
+        height: calc(100vh - var(--hdr-h, 88px)) !important;
+        padding: 8px 16px !important;
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+      }
+      body.desktop-fit .slide-panel:not(.hidden) {
+        width: 1152px !important;
+        flex-shrink: 0 !important;
+        transform-origin: center center !important;
+        margin: 0 !important;
+      }
+      body.desktop-fit #navMobileRodape {
+        display: none !important;
+      }
+    }
+
     /* Animações aquáticas suaves */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
@@ -73,6 +101,8 @@
         margin: 0 !important;
         padding: 0 !important;
         width: 1200px !important;
+        height: auto !important;
+        overflow: visible !important;
       }
       .no-print, .mobile-only { display: none !important; }
       .desktop-only { display: block !important; }
@@ -1322,7 +1352,7 @@
     </section>
 
     <!-- Navegação rápida inferior para celular (facilita avançar slides com o polegar) -->
-    <div id="navMobileRodape" class="no-print flex items-center justify-between gap-2 pt-2">
+    <div id="navMobileRodape" class="no-print flex lg:hidden items-center justify-between gap-2 pt-2">
       <button onclick="mudarSlide(-1)" class="flex-1 py-3 px-4 rounded-2xl bg-[#072246] hover:bg-[#0B3366] border border-cyan-400/30 text-white text-sm font-extrabold transition cursor-pointer shadow-lg">
         ← Slide Anterior
       </button>
@@ -1406,6 +1436,38 @@
           btn.className = 'px-1.5 md:px-3 py-1 rounded-lg md:rounded-full text-[11px] md:text-xs font-bold text-center bg-white/10 text-sky-100 hover:bg-white/20 transition cursor-pointer whitespace-nowrap';
         }
       });
+
+      ajustarTelaDesktop();
+    }
+
+    function ajustarTelaDesktop() {
+      const ehDesktop = window.innerWidth >= 1024;
+      slides.forEach(s => { s.style.transform = ''; });
+
+      if (!ehDesktop || verTodos) {
+        document.body.classList.remove('desktop-fit');
+        return;
+      }
+
+      document.body.classList.add('desktop-fit');
+      const hdr = document.querySelector('header');
+      const hdrH = hdr ? hdr.getBoundingClientRect().height : 88;
+      document.documentElement.style.setProperty('--hdr-h', `${Math.ceil(hdrH)}px`);
+
+      const ativo = slides[slideAtual];
+      if (!ativo) return;
+
+      const availW = window.innerWidth - 32;
+      const availH = window.innerHeight - hdrH - 20;
+      const naturalW = ativo.offsetWidth || 1152;
+      const naturalH = ativo.offsetHeight || 660;
+      const escala = Math.min(1.04, availW / naturalW, availH / naturalH);
+      ativo.style.transform = `scale(${escala.toFixed(4)})`;
+    }
+
+    window.addEventListener('resize', () => requestAnimationFrame(ajustarTelaDesktop));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(ajustarTelaDesktop));
     }
 
     function mudarSlide(delta) {
@@ -1475,6 +1537,7 @@
         }
       });
       renderCategorias();
+      requestAnimationFrame(ajustarTelaDesktop);
     }
 
     function renderCategorias() {
@@ -1582,6 +1645,7 @@
       resultadosSim = [1, 2, 1, 3, 2, 1];
       
       renderSimulador();
+      requestAnimationFrame(ajustarTelaDesktop);
     }
 
     window.addEventListener('keydown', (e) => {

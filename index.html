@@ -176,7 +176,7 @@
     <div class="h-1 w-full bg-white/10">
       <div id="barraProgresso" class="h-full bg-gradient-to-r from-[#00F5D4] via-[#38BDF8] to-[#FFB703] transition-all duration-300" style="width: 12.5%"></div>
     </div>
-    <nav id="menuSlides" class="no-scrollbar max-w-6xl mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap"></nav>
+    <nav id="menuSlides" class="max-w-6xl mx-auto px-2.5 sm:px-5 py-1.5 grid grid-cols-4 md:flex md:items-center md:justify-between gap-1 sm:gap-1.5"></nav>
   </header>
 
   <!-- Container Principal dos Slides -->
@@ -1361,14 +1361,14 @@
     ];
 
     const NOMES_SLIDES = [
-      '1. Capa',
-      '2. O Projeto',
-      '3. Calendário 2027',
-      '4. Regras',
-      '5. Pontuação',
-      '6. Categorias (13)',
-      '7. Premiação',
-      '8. Guia Final'
+      { curto: '1. Capa', completo: '1. Capa' },
+      { curto: '2. Projeto', completo: '2. O Projeto' },
+      { curto: '3. Etapas', completo: '3. Calendário 2027' },
+      { curto: '4. Regras', completo: '4. Regras' },
+      { curto: '5. Pontos', completo: '5. Pontuação' },
+      { curto: '6. Categ.', completo: '6. Categorias (13)' },
+      { curto: '7. Troféus', completo: '7. Premiação' },
+      { curto: '8. Guia', completo: '8. Guia Final' }
     ];
 
     const slides = Array.from(document.querySelectorAll('.slide-panel'));
@@ -1382,9 +1382,9 @@
 
     NOMES_SLIDES.forEach((nome, idx) => {
       const btn = document.createElement('button');
-      btn.textContent = nome;
-      btn.className = 'px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer shrink-0';
-      btn.onclick = () => { verTodos = false; slideAtual = idx; renderSlides(); };
+      btn.innerHTML = `<span class="md:hidden">${nome.curto}</span><span class="hidden md:inline">${nome.completo}</span>`;
+      btn.className = 'px-1.5 md:px-3 py-1 rounded-lg md:rounded-full text-[11px] md:text-xs font-bold text-center transition cursor-pointer truncate';
+      btn.onclick = () => { verTodos = false; slideAtual = idx; renderSlides(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
       menuSlides.appendChild(btn);
     });
 
@@ -1401,10 +1401,9 @@
 
       Array.from(menuSlides.children).forEach((btn, idx) => {
         if (!verTodos && idx === slideAtual) {
-          btn.className = 'px-3 py-1 rounded-full text-xs font-black bg-[#00F5D4] text-[#041833] transition cursor-pointer shrink-0 shadow';
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          btn.className = 'px-1.5 md:px-3 py-1 rounded-lg md:rounded-full text-[11px] md:text-xs font-black text-center bg-[#00F5D4] text-[#041833] transition cursor-pointer shadow whitespace-nowrap';
         } else {
-          btn.className = 'px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-sky-100 hover:bg-white/20 transition cursor-pointer shrink-0';
+          btn.className = 'px-1.5 md:px-3 py-1 rounded-lg md:rounded-full text-[11px] md:text-xs font-bold text-center bg-white/10 text-sky-100 hover:bg-white/20 transition cursor-pointer whitespace-nowrap';
         }
       });
     }

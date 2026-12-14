@@ -200,6 +200,10 @@
         <button onclick="imprimirPDF()" class="hidden md:inline-block px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/15 text-white transition cursor-pointer">
           Imprimir
         </button>
+        <button id="btnAbrirAdm" onclick="abrirModalAdm()" class="px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-white/10 hover:bg-amber-400/25 border border-amber-300/35 text-amber-200 transition cursor-pointer whitespace-nowrap" title="Modo Administrador — Editar etapas, datas, pontos e categorias">
+          <span class="sm:hidden">⚙️</span>
+          <span class="hidden sm:inline">⚙️ ADM</span>
+        </button>
       </div>
     </div>
 
@@ -208,6 +212,11 @@
     </div>
     <nav id="menuSlides" class="max-w-6xl mx-auto px-2.5 sm:px-5 py-1.5 grid grid-cols-4 md:flex md:items-center md:justify-between gap-1 sm:gap-1.5"></nav>
   </header>
+  <div id="faixaRascunhoAdm" class="no-print hidden bg-amber-400 text-[#041833] text-xs font-extrabold px-3 py-1.5 text-center flex flex-wrap items-center justify-center gap-2">
+    <span id="textoFaixaAdm">✏️ Prévia ADM ativa (alterações salvas apenas neste navegador).</span>
+    <button onclick="abrirModalAdm('publicar')" class="px-2.5 py-0.5 rounded-full bg-[#041833] text-[#FFB703] text-[11px] font-black cursor-pointer">Publicar / Compartilhar</button>
+    <button onclick="restaurarPadraoOficial()" class="px-2.5 py-0.5 rounded-full bg-white/80 text-[#041833] text-[11px] font-black cursor-pointer">Restaurar Oficial</button>
+  </div>
 
   <!-- Container Principal dos Slides -->
   <main class="max-w-6xl mx-auto px-3 sm:px-5 pt-4 pb-28 sm:py-7 space-y-6 sm:space-y-8">
@@ -255,7 +264,7 @@
               <div class="text-[10.5px] font-bold text-sky-100">Etapas</div>
             </div>
             <div class="rounded-xl bg-white/10 border border-white/15 p-2 text-center backdrop-blur-sm">
-              <div class="text-base sm:text-lg font-black text-[#FF8C5A]">13 × F/M</div>
+              <div class="text-base sm:text-lg font-black text-[#FF8C5A]"><span data-bind="numCategorias">13</span> × F/M</div>
               <div class="text-[10.5px] font-bold text-sky-100">15 a 75+</div>
             </div>
             <div class="rounded-xl bg-white/10 border border-white/15 p-2 text-center backdrop-blur-sm">
@@ -270,8 +279,8 @@
               Gestão Técnica 2027
             </div>
             <div class="text-xs sm:text-sm font-semibold text-white leading-snug">
-              Treinadora <strong class="text-[#FFB703]">Zezé Moreira</strong><br />
-              Professor <strong class="text-[#FFB703]">André Gianotti</strong>
+              Treinadora <strong class="text-[#FFB703]" data-bind="treinadora">Zezé Moreira</strong><br />
+              Professor <strong class="text-[#FFB703]" data-bind="professor">André Gianotti</strong>
             </div>
           </div>
         </div>
@@ -354,56 +363,8 @@
               </g>
             </svg>
 
-            <!-- Grade 2x3 com datas e nomes GRANDES e super legíveis no celular -->
-            <div class="p-3 bg-[#041833]/95 border-t border-cyan-400/25 grid grid-cols-2 gap-2">
-              <button onclick="selecionarParada(0)" class="text-left rounded-xl bg-[#07264D] border border-[#FF6B35]/70 border-l-4 border-l-[#FF6B35] p-2.5 cursor-pointer">
-                <div class="flex items-center justify-between gap-1 mb-1">
-                  <span class="px-1.5 py-0.5 rounded bg-[#FF6B35] text-white text-[10px] font-black">E1</span>
-                  <span class="text-base font-black text-[#FFB703]">14/03</span>
-                </div>
-                <div class="text-xs font-extrabold text-white leading-tight">Circuito TH5</div>
-              </button>
-
-              <button onclick="selecionarParada(1)" class="text-left rounded-xl bg-[#07264D] border border-[#00F5D4]/70 border-l-4 border-l-[#00F5D4] p-2.5 cursor-pointer">
-                <div class="flex items-center justify-between gap-1 mb-1">
-                  <span class="px-1.5 py-0.5 rounded bg-[#00F5D4] text-[#041833] text-[10px] font-black">E2</span>
-                  <span class="text-base font-black text-[#00F5D4]">08/05</span>
-                </div>
-                <div class="text-xs font-extrabold text-white leading-tight">Ilha das Palmas</div>
-              </button>
-
-              <button onclick="selecionarParada(2)" class="text-left rounded-xl bg-[#07264D] border border-[#FF6B35]/70 border-l-4 border-l-[#FF6B35] p-2.5 cursor-pointer">
-                <div class="flex items-center justify-between gap-1 mb-1">
-                  <span class="px-1.5 py-0.5 rounded bg-[#FF6B35] text-white text-[10px] font-black">E3</span>
-                  <span class="text-base font-black text-[#FFB703]">25/07</span>
-                </div>
-                <div class="text-xs font-extrabold text-white leading-tight">Circuito TH5</div>
-              </button>
-
-              <button onclick="selecionarParada(3)" class="text-left rounded-xl bg-[#07264D] border border-[#FF6B35]/70 border-l-4 border-l-[#FF6B35] p-2.5 cursor-pointer">
-                <div class="flex items-center justify-between gap-1 mb-1">
-                  <span class="px-1.5 py-0.5 rounded bg-[#FF6B35] text-white text-[10px] font-black">E4</span>
-                  <span class="text-base font-black text-[#FFB703]">12/09</span>
-                </div>
-                <div class="text-xs font-extrabold text-white leading-tight">Circuito TH5</div>
-              </button>
-
-              <button onclick="selecionarParada(4)" class="text-left rounded-xl bg-[#07264D] border border-[#00F5D4]/70 border-l-4 border-l-[#00F5D4] p-2.5 cursor-pointer">
-                <div class="flex items-center justify-between gap-1 mb-1">
-                  <span class="px-1.5 py-0.5 rounded bg-[#00F5D4] text-[#041833] text-[10px] font-black">E5</span>
-                  <span class="text-base font-black text-[#00F5D4]">30/10</span>
-                </div>
-                <div class="text-xs font-extrabold text-white leading-tight">Ilha das Palmas</div>
-              </button>
-
-              <button onclick="selecionarParada(5)" class="text-left rounded-xl bg-gradient-to-br from-[#1D2B4E] to-[#5C3B07] border-2 border-[#FFB703] border-l-4 border-l-[#FFB703] p-2.5 cursor-pointer">
-                <div class="flex items-center justify-between gap-1 mb-1">
-                  <span class="px-1.5 py-0.5 rounded bg-[#FFB703] text-[#041833] text-[10px] font-black">E6 ★</span>
-                  <span class="text-base font-black text-[#FFE066]">21/11</span>
-                </div>
-                <div class="text-xs font-black text-white leading-tight">Igor - Circ. Paulista</div>
-              </button>
-            </div>
+            <!-- Grade 2x3 dinâmica com datas e nomes GRANDES e super legíveis no celular -->
+            <div id="mobileCapaGrid" class="p-3 bg-[#041833]/95 border-t border-cyan-400/25 grid grid-cols-2 gap-2"></div>
           </div>
 
           <!-- VERSÃO DESKTOP (>= 768px e PDF): Arte panorâmica completa com cards grandes no anel -->
@@ -523,8 +484,8 @@
                 <rect x="16" y="76" width="9" height="78" rx="4" fill="#FF6B35" />
                 <rect x="35" y="87" width="76" height="22" rx="11" fill="#FF6B35" />
                 <text x="73" y="102" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="900">ETAPA 01</text>
-                <text x="242" y="107" text-anchor="end" fill="#FFB703" font-size="23" font-weight="900">14/03</text>
-                <text x="35" y="139" fill="#FFFFFF" font-size="18" font-weight="800">Circuito TH5</text>
+                <text id="svg-s0-data" x="242" y="107" text-anchor="end" fill="#FFB703" font-size="23" font-weight="900">14/03</text>
+                <text id="svg-s0-nome" x="35" y="139" fill="#FFFFFF" font-size="18" font-weight="800">Circuito TH5</text>
                 <!-- Ícone na linha do anel -->
                 <circle class="stop-ring-hl" cx="226" cy="188" r="27" fill="#FF6B35" stroke="#FFFFFF" stroke-width="3.5" />
                 <circle cx="235" cy="179" r="4.2" fill="#FFFFFF" />
@@ -541,8 +502,8 @@
                 <rect x="276" y="14" width="9" height="78" rx="4" fill="#00F5D4" />
                 <rect x="295" y="25" width="78" height="22" rx="11" fill="#00F5D4" />
                 <text x="334" y="40" text-anchor="middle" fill="#041833" font-size="11.5" font-weight="900">ETAPA 02</text>
-                <text x="538" y="45" text-anchor="end" fill="#00F5D4" font-size="23" font-weight="900">08/05</text>
-                <text x="295" y="77" fill="#FFFFFF" font-size="17.5" font-weight="800">Circuito Ilha das Palmas</text>
+                <text id="svg-s1-data" x="538" y="45" text-anchor="end" fill="#00F5D4" font-size="23" font-weight="900">08/05</text>
+                <text id="svg-s1-nome" x="295" y="77" fill="#FFFFFF" font-size="17.5" font-weight="800">Circuito Ilha das Palmas</text>
                 <!-- Ícone na linha do anel -->
                 <circle class="stop-ring-hl" cx="414" cy="134" r="27" fill="#00C2CB" stroke="#FFFFFF" stroke-width="3.5" />
                 <path d="M400 141 Q414 129 428 141 Z" fill="#FFFFFF" />
@@ -560,8 +521,8 @@
                 <rect x="564" y="82" width="9" height="78" rx="4" fill="#FF6B35" />
                 <rect x="583" y="93" width="78" height="22" rx="11" fill="#FF6B35" />
                 <text x="622" y="108" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="900">ETAPA 03</text>
-                <text x="790" y="113" text-anchor="end" fill="#FFB703" font-size="23" font-weight="900">25/07</text>
-                <text x="583" y="145" fill="#FFFFFF" font-size="18" font-weight="800">Circuito TH5</text>
+                <text id="svg-s2-data" x="790" y="113" text-anchor="end" fill="#FFB703" font-size="23" font-weight="900">25/07</text>
+                <text id="svg-s2-nome" x="583" y="145" fill="#FFFFFF" font-size="18" font-weight="800">Circuito TH5</text>
                 <!-- Ícone na linha do anel -->
                 <circle class="stop-ring-hl" cx="602" cy="198" r="27" fill="#FF6B35" stroke="#FFFFFF" stroke-width="3.5" />
                 <polygon points="602,181 590,204 614,204" fill="#FFFFFF" />
@@ -577,8 +538,8 @@
                 <rect x="564" y="422" width="9" height="78" rx="4" fill="#FF6B35" />
                 <rect x="583" y="433" width="78" height="22" rx="11" fill="#FF6B35" />
                 <text x="622" y="448" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="900">ETAPA 04</text>
-                <text x="790" y="453" text-anchor="end" fill="#FFB703" font-size="23" font-weight="900">12/09</text>
-                <text x="583" y="485" fill="#FFFFFF" font-size="18" font-weight="800">Circuito TH5</text>
+                <text id="svg-s3-data" x="790" y="453" text-anchor="end" fill="#FFB703" font-size="23" font-weight="900">12/09</text>
+                <text id="svg-s3-nome" x="583" y="485" fill="#FFFFFF" font-size="18" font-weight="800">Circuito TH5</text>
                 <!-- Ícone na linha do anel -->
                 <circle class="stop-ring-hl" cx="594" cy="378" r="27" fill="#FF6B35" stroke="#FFFFFF" stroke-width="3.5" />
                 <circle cx="594" cy="381" r="11" fill="none" stroke="#FFFFFF" stroke-width="2.6" />
@@ -595,8 +556,8 @@
                 <rect x="276" y="470" width="9" height="78" rx="4" fill="#00F5D4" />
                 <rect x="295" y="481" width="78" height="22" rx="11" fill="#00F5D4" />
                 <text x="334" y="496" text-anchor="middle" fill="#041833" font-size="11.5" font-weight="900">ETAPA 05</text>
-                <text x="536" y="501" text-anchor="end" fill="#00F5D4" font-size="23" font-weight="900">30/10</text>
-                <text x="295" y="533" fill="#FFFFFF" font-size="17.5" font-weight="800">Circuito Ilha das Palmas</text>
+                <text id="svg-s4-data" x="536" y="501" text-anchor="end" fill="#00F5D4" font-size="23" font-weight="900">30/10</text>
+                <text id="svg-s4-nome" x="295" y="533" fill="#FFFFFF" font-size="17.5" font-weight="800">Circuito Ilha das Palmas</text>
                 <!-- Ícone na linha do anel -->
                 <circle class="stop-ring-hl" cx="408" cy="434" r="27" fill="#00C2CB" stroke="#FFFFFF" stroke-width="3.5" />
                 <line x1="399" y1="421" x2="399" y2="447" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" />
@@ -612,8 +573,8 @@
                 <rect x="14" y="404" width="10" height="82" rx="4" fill="#FFB703" />
                 <rect x="33" y="416" width="112" height="22" rx="11" fill="#FFB703" />
                 <text x="89" y="431" text-anchor="middle" fill="#041833" font-size="11" font-weight="900">ETAPA 06 ★ FINAL</text>
-                <text x="252" y="437" text-anchor="end" fill="#FFE066" font-size="24" font-weight="900">21/11</text>
-                <text x="33" y="470" fill="#FFFFFF" font-size="16.5" font-weight="900">Igor - Circuito Paulista</text>
+                <text id="svg-s5-data" x="252" y="437" text-anchor="end" fill="#FFE066" font-size="24" font-weight="900">21/11</text>
+                <text id="svg-s5-nome" x="33" y="470" fill="#FFFFFF" font-size="16.5" font-weight="900">Igor - Circuito Paulista</text>
                 <!-- Ícone troféu na linha do anel -->
                 <circle class="stop-ring-hl" cx="214" cy="362" r="30" fill="#FFB703" stroke="#FFFFFF" stroke-width="3.8" />
                 <path d="M204 351 H224 V359 C224 365 220 370 214 370 C208 370 204 365 204 359 Z" fill="#041833" />
@@ -650,7 +611,7 @@
             </h2>
           </div>
           <span class="px-4 py-1.5 rounded-full bg-[#051B38] text-[#00F5D4] text-xs font-extrabold tracking-widest uppercase">
-            ~80 Atletas • 15 a 75+ Anos
+            ~<span data-bind="totalAtletas">80</span> Atletas • 15 a 75+ Anos
           </span>
         </div>
 
@@ -711,7 +672,7 @@
               <div>
                 <h4 class="text-base sm:text-lg font-black text-[#051B38] mb-1.5">Para Todos os Atletas</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Todos os cerca de <strong>80 atletas</strong> da equipe ADCSBC participam automaticamente ao entrar nas etapas oficiais de 2027.
+                  Todos os cerca de <strong><span data-bind="totalAtletas">80</span> atletas</strong> da equipe ADCSBC participam automaticamente ao entrar nas etapas oficiais de 2027.
                 </p>
               </div>
             </div>
@@ -741,7 +702,7 @@
               <div>
                 <h4 class="text-base sm:text-lg font-black text-[#051B38] mb-1.5">Gestão Técnica 2027</h4>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                  Idealizado pela <strong>Treinadora Zezé Moreira</strong> e pelo <strong>Professor André Gianotti</strong>, valorizando constância, superação e espírito de equipe.
+                  Idealizado pela <strong>Treinadora <span data-bind="treinadora">Zezé Moreira</span></strong> e pelo <strong>Professor <span data-bind="professor">André Gianotti</span></strong>, valorizando constância, superação e espírito de equipe.
                 </p>
               </div>
             </div>
@@ -764,106 +725,15 @@
             </h2>
           </div>
 
-          <div class="no-print flex flex-wrap gap-2">
-            <button onclick="filtrarEtapas('todas')" id="flt-todas" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#00F5D4] text-[#041731] cursor-pointer transition">
-              Todas (6)
-            </button>
-            <button onclick="filtrarEtapas('th5')" id="flt-th5" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white/10 text-white border border-[#FF6B35]/60 hover:bg-[#FF6B35]/25 cursor-pointer transition">
-              ● Circuito TH5 (3)
-            </button>
-            <button onclick="filtrarEtapas('ilha')" id="flt-ilha" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white/10 text-white border border-[#00F5D4]/60 hover:bg-[#00F5D4]/25 cursor-pointer transition">
-              ● Ilha das Palmas (2)
-            </button>
-            <button onclick="filtrarEtapas('igor')" id="flt-igor" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white/10 text-white border border-[#FFB703]/60 hover:bg-[#FFB703]/25 cursor-pointer transition">
-              ● Igor - Circuito Paulista (1)
-            </button>
-          </div>
+          <div id="calendarioFiltros" class="no-print flex flex-wrap gap-2"></div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-          <div class="etapa-card rounded-2xl bg-[#072246]/95 p-5 border-2 border-white/15 border-t-[6px] border-t-[#FF6B35] shadow-xl transition" data-tipo="th5">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-black tracking-widest text-slate-300">ETAPA 01</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#FF6B35] text-white text-[11px] font-black">TH5</span>
-            </div>
-            <div class="text-3xl sm:text-4xl font-black text-white leading-none">14 / 03</div>
-            <div class="text-xs font-bold tracking-widest text-sky-300 uppercase mt-1 mb-3">Março 2027</div>
-            <div class="text-lg font-extrabold text-white">Circuito TH5</div>
-            <div class="mt-3 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-sky-100">
-              🌊 Abertura Oficial da Temporada
-            </div>
-          </div>
-
-          <div class="etapa-card rounded-2xl bg-[#072246]/95 p-5 border-2 border-white/15 border-t-[6px] border-t-[#00F5D4] shadow-xl transition" data-tipo="ilha">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-black tracking-widest text-slate-300">ETAPA 02</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#00F5D4] text-[#041731] text-[11px] font-black">ILHA DAS PALMAS</span>
-            </div>
-            <div class="text-3xl sm:text-4xl font-black text-white leading-none">08 / 05</div>
-            <div class="text-xs font-bold tracking-widest text-sky-300 uppercase mt-1 mb-3">Maio 2027</div>
-            <div class="text-lg font-extrabold text-white">Circuito Ilha das Palmas</div>
-            <div class="mt-3 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-sky-100">
-              🏝️ 1ª Parada Ilha das Palmas
-            </div>
-          </div>
-
-          <div class="etapa-card rounded-2xl bg-[#072246]/95 p-5 border-2 border-white/15 border-t-[6px] border-t-[#FF6B35] shadow-xl transition" data-tipo="th5">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-black tracking-widest text-slate-300">ETAPA 03</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#FF6B35] text-white text-[11px] font-black">TH5</span>
-            </div>
-            <div class="text-3xl sm:text-4xl font-black text-white leading-none">25 / 07</div>
-            <div class="text-xs font-bold tracking-widest text-sky-300 uppercase mt-1 mb-3">Julho 2027</div>
-            <div class="text-lg font-extrabold text-white">Circuito TH5</div>
-            <div class="mt-3 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-sky-100">
-              ⚡ Virada de Meio de Ano
-            </div>
-          </div>
-
-          <div class="etapa-card rounded-2xl bg-[#072246]/95 p-5 border-2 border-white/15 border-t-[6px] border-t-[#FF6B35] shadow-xl transition" data-tipo="th5">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-black tracking-widest text-slate-300">ETAPA 04</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#FF6B35] text-white text-[11px] font-black">TH5</span>
-            </div>
-            <div class="text-3xl sm:text-4xl font-black text-white leading-none">12 / 09</div>
-            <div class="text-xs font-bold tracking-widest text-sky-300 uppercase mt-1 mb-3">Setembro 2027</div>
-            <div class="text-lg font-extrabold text-white">Circuito TH5</div>
-            <div class="mt-3 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-sky-100">
-              🔥 Reta Decisiva do Ranking
-            </div>
-          </div>
-
-          <div class="etapa-card rounded-2xl bg-[#072246]/95 p-5 border-2 border-white/15 border-t-[6px] border-t-[#00F5D4] shadow-xl transition" data-tipo="ilha">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-black tracking-widest text-slate-300">ETAPA 05</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#00F5D4] text-[#041731] text-[11px] font-black">ILHA DAS PALMAS</span>
-            </div>
-            <div class="text-3xl sm:text-4xl font-black text-white leading-none">30 / 10</div>
-            <div class="text-xs font-bold tracking-widest text-sky-300 uppercase mt-1 mb-3">Outubro 2027</div>
-            <div class="text-lg font-extrabold text-white">Circuito Ilha das Palmas</div>
-            <div class="mt-3 px-3 py-1.5 rounded-lg bg-white/10 text-xs font-semibold text-sky-100">
-              🎯 Penúltima Parada do Ano
-            </div>
-          </div>
-
-          <div class="etapa-card rounded-2xl bg-gradient-to-br from-[#1B2B52] to-[#52370B] p-5 border-2 border-[#FFB703] border-t-[6px] border-t-[#FFB703] shadow-xl transition" data-tipo="igor">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-black tracking-widest text-[#FFB703]">ETAPA 06 • FINAL</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#FFB703] text-[#041731] text-[11px] font-black">PAULISTA ★</span>
-            </div>
-            <div class="text-3xl sm:text-4xl font-black text-[#FFB703] leading-none">21 / 11</div>
-            <div class="text-xs font-bold tracking-widest text-amber-200 uppercase mt-1 mb-3">Novembro 2027</div>
-            <div class="text-lg font-extrabold text-white">Igor - Circuito Paulista</div>
-            <div class="mt-3 px-3 py-1.5 rounded-lg bg-[#FFB703]/20 text-xs font-bold text-amber-100">
-              🏆 Encerramento &amp; Definição do Pódio
-            </div>
-          </div>
-        </div>
+        <div id="calendarioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"></div>
 
         <div class="rounded-2xl bg-gradient-to-r from-cyan-500/20 via-sky-500/15 to-orange-500/20 border border-[#00F5D4]/45 px-5 py-4 flex items-center gap-3.5 text-sm sm:text-base">
           <span class="text-2xl shrink-0">📌</span>
           <p class="text-sky-50 m-0 leading-relaxed">
-            <strong>Regra de Participação 2027:</strong> Os atletas têm como meta participar das <strong>6 competições no ano</strong> — a equipe ADCSBC entrará oficialmente em todas as <strong>6 etapas acima</strong> (3 etapas TH5 + 2 etapas Ilha das Palmas + 1 etapa Igor - Circuito Paulista).
+            <strong>Regra de Participação <span data-bind="ano">2027</span>:</strong> Os atletas têm como meta participar das <strong>6 competições no ano</strong> — a equipe ADCSBC entrará oficialmente em todas as <strong>6 etapas acima</strong> (<span id="calendarioResumo">3 etapas TH5 + 2 etapas Ilha das Palmas + 1 etapa Igor - Circuito Paulista</span>).
           </p>
         </div>
       </div>
@@ -915,7 +785,7 @@
               <div class="text-4xl font-black text-[#D97706] leading-none mb-2.5">03</div>
               <h3 class="text-lg font-black text-[#051B38] mb-2">Mínimo por Mérito</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Para conquistar o troféu anual — inclusive em categorias com 1 ou 2 atletas — o atleta precisa cumprir o <strong>mínimo de 4 das 6 etapas</strong> no ano.
+                Para conquistar o troféu anual — inclusive em categorias com 1 ou 2 atletas — o atleta precisa cumprir o <strong>mínimo de <span data-bind="minimoEtapas">4</span> das 6 etapas</strong> no ano.
               </p>
             </div>
             <span class="mt-3 inline-block self-start px-3 py-1 rounded-full bg-amber-50 text-[#B45309] text-xs font-extrabold">Troféu Conquistado!</span>
@@ -939,19 +809,19 @@
             <span class="text-xs font-black tracking-widest text-[#00F5D4] uppercase">
               ⚖️ Regra de Equilíbrio por Tamanho de Categoria (Equipe de ~80 Atletas)
             </span>
-            <span class="text-[11px] font-bold text-amber-300">Regra Oficial • Mínimo de 4 das 6 etapas</span>
+            <span class="text-[11px] font-bold text-amber-300">Regra Oficial • Mínimo de <span data-bind="minimoEtapas">4</span> das 6 etapas</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
             <div class="rounded-xl bg-white/10 border border-cyan-400/30 p-3.5">
               <div class="font-black text-[#FFB703] mb-1">👤 Categoria com 1 atleta (ex.: 70–74 M)</div>
               <p class="text-sky-100 m-0 leading-relaxed">
-                Mantém sua categoria própria! Conquista o <strong>troféu de 1º lugar por mérito</strong> ao concluir o <strong>mínimo de 4 etapas</strong> (evitando premiação por W.O. com apenas 1 prova).
+                Mantém sua categoria própria! Conquista o <strong>troféu de 1º lugar por mérito</strong> ao concluir o <strong>mínimo de <span data-bind="minimoEtapas">4</span> etapas</strong> (evitando premiação por W.O. com apenas 1 prova).
               </p>
             </div>
             <div class="rounded-xl bg-white/10 border border-cyan-400/30 p-3.5">
               <div class="font-black text-[#00F5D4] mb-1">👥 Categoria com 2 atletas</div>
               <p class="text-sky-100 m-0 leading-relaxed">
-                Disputam normalmente o <strong>1º e o 2º lugar</strong> nas 6 etapas (entrega de 2 troféus, sem pódio vazio de 3º), também com mínimo de 4 etapas.
+                Disputam normalmente o <strong>1º e o 2º lugar</strong> nas 6 etapas (entrega de 2 troféus, sem pódio vazio de 3º), também com mínimo de <span data-bind="minimoEtapas">4</span> etapas.
               </p>
             </div>
             <div class="rounded-xl bg-white/10 border border-cyan-400/30 p-3.5">
@@ -975,7 +845,7 @@
           <div>
             <div class="text-xs font-black tracking-widest text-[#0284C7] uppercase mb-1">04 • Sistema de Pontuação</div>
             <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-[#051B38]">
-              Escala <span class="text-[#00A8B5]">100 • 80 • 65</span> Pontos por Etapa
+              Escala <span class="text-[#00A8B5]"><span data-bind="p1">100</span> • <span data-bind="p2">80</span> • <span data-bind="p3">65</span></span> Pontos por Etapa
             </h2>
           </div>
           <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-900 text-xs font-black tracking-wider uppercase">
@@ -997,7 +867,7 @@
                   <div class="text-lg font-black text-[#051B38]">1º Lugar</div>
                   <div class="text-xs text-slate-600">Líder na categoria e sexo</div>
                 </div>
-                <div class="text-2xl sm:text-3xl font-black text-[#D97706]">100 <span class="text-xs font-bold text-slate-500">pts</span></div>
+                <div class="text-2xl sm:text-3xl font-black text-[#D97706]"><span data-bind="p1">100</span> <span class="text-xs font-bold text-slate-500">pts</span></div>
               </div>
 
               <div class="rounded-2xl bg-gradient-to-r from-slate-100 to-white p-4 shadow-md border-l-[6px] border-slate-400 flex items-center gap-3.5">
@@ -1006,7 +876,7 @@
                   <div class="text-lg font-black text-[#051B38]">2º Lugar</div>
                   <div class="text-xs text-slate-600">Vice-líder na categoria e sexo</div>
                 </div>
-                <div class="text-2xl sm:text-3xl font-black text-[#051B38]">80 <span class="text-xs font-bold text-slate-500">pts</span></div>
+                <div class="text-2xl sm:text-3xl font-black text-[#051B38]"><span data-bind="p2">80</span> <span class="text-xs font-bold text-slate-500">pts</span></div>
               </div>
 
               <div class="rounded-2xl bg-gradient-to-r from-orange-50 to-white p-4 shadow-md border-l-[6px] border-[#EA580C] flex items-center gap-3.5">
@@ -1015,7 +885,7 @@
                   <div class="text-lg font-black text-[#051B38]">3º Lugar</div>
                   <div class="text-xs text-slate-600">3º colocado(a) na categoria e sexo</div>
                 </div>
-                <div class="text-2xl sm:text-3xl font-black text-[#C2410C]">65 <span class="text-xs font-bold text-slate-500">pts</span></div>
+                <div class="text-2xl sm:text-3xl font-black text-[#C2410C]"><span data-bind="p3">65</span> <span class="text-xs font-bold text-slate-500">pts</span></div>
               </div>
 
               <div class="rounded-2xl bg-gradient-to-r from-cyan-50 to-white p-3.5 shadow-sm border-l-[6px] border-[#00C2CB] flex items-center gap-3">
@@ -1024,7 +894,7 @@
                   <div class="text-sm font-black text-[#051B38]">Bônus Assiduidade 6 de 6 <span class="text-[11px] font-bold text-cyan-700">(Oficial)</span></div>
                   <div class="text-xs text-slate-600">Completou todas as 6 provas do ano com a ADC</div>
                 </div>
-                <div class="text-lg font-black text-[#008C9E]">+50 <span class="text-xs font-bold text-slate-500">pts</span></div>
+                <div class="text-lg font-black text-[#008C9E]">+<span data-bind="bonus6">50</span> <span class="text-xs font-bold text-slate-500">pts</span></div>
               </div>
             </div>
 
@@ -1033,7 +903,7 @@
               <ol class="list-decimal pl-4 space-y-1 m-0">
                 <li><strong>Maior nº de etapas disputadas</strong> em 2027 (premia a regularidade).</li>
                 <li><strong>Maior nº de 1ºs lugares</strong> (seguido de maior nº de 2ºs lugares).</li>
-                <li><strong>Melhor colocação na Grande Final</strong> (21/11 — Igor - Circuito Paulista).</li>
+                <li><strong>Melhor colocação na Grande Final</strong> (<span id="finalDesempate">21/11 — Igor - Circuito Paulista</span>).</li>
               </ol>
             </div>
           </div>
@@ -1048,7 +918,7 @@
                 </div>
                 <div class="no-print flex items-center gap-2">
                   <span class="px-2.5 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-[11px] font-extrabold text-cyan-900">
-                    ⚡ 6/6 = +50 pts
+                    ⚡ 6/6 = +<span data-bind="bonus6">50</span> pts
                   </span>
                   <button onclick="resetarSimulador()" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer">
                     Reiniciar
@@ -1057,7 +927,7 @@
               </div>
 
               <p class="text-xs text-slate-600 mb-3.5 no-print">
-                Clique em <strong>1º (100)</strong>, <strong>2º (80)</strong>, <strong>3º (65)</strong> ou <strong>— (ausente/fora do Top 3)</strong> em cada etapa para ver a somatória anual e a elegibilidade ao troféu:
+                Clique em <strong>1º (<span data-bind="p1">100</span>)</strong>, <strong>2º (<span data-bind="p2">80</span>)</strong>, <strong>3º (<span data-bind="p3">65</span>)</strong> ou <strong>— (ausente/fora do Top 3)</strong> em cada etapa para ver a somatória anual e a elegibilidade ao troféu:
               </p>
 
               <div id="gridSimulador" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4"></div>
@@ -1098,20 +968,20 @@
           <div>
             <div class="text-xs font-black tracking-widest text-[#0284C7] uppercase mb-1">05 • Categorias Oficiais 2027</div>
             <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-[#051B38]">
-              13 Faixas Etárias • <span class="text-[#DB2777]">Feminino</span> &amp; <span class="text-[#1D4ED8]">Masculino</span>
+              <span data-bind="numCategorias">13</span> Faixas Etárias • <span class="text-[#DB2777]">Feminino</span> &amp; <span class="text-[#1D4ED8]">Masculino</span>
             </h2>
           </div>
 
           <!-- Filtro interativo de visualização -->
           <div class="no-print flex items-center gap-1.5 bg-white p-1 rounded-full border border-slate-200 shadow-sm">
             <button onclick="filtrarSexo('ambos')" id="sex-ambos" class="px-3 py-1 rounded-full text-xs font-black bg-[#051B38] text-[#00F5D4] cursor-pointer transition">
-              Ambos (26)
+              Ambos (<span data-bind="totalDivisoes">26</span>)
             </button>
             <button onclick="filtrarSexo('fem')" id="sex-fem" class="px-3 py-1 rounded-full text-xs font-extrabold text-slate-600 hover:bg-pink-50 cursor-pointer transition">
-              ♀ Feminino (13)
+              ♀ Feminino (<span data-bind="numCategorias">13</span>)
             </button>
             <button onclick="filtrarSexo('masc')" id="sex-masc" class="px-3 py-1 rounded-full text-xs font-extrabold text-slate-600 hover:bg-blue-50 cursor-pointer transition">
-              ♂ Masculino (13)
+              ♂ Masculino (<span data-bind="numCategorias">13</span>)
             </button>
           </div>
         </div>
@@ -1127,7 +997,7 @@
         <div class="rounded-2xl bg-gradient-to-r from-[#051B38] to-[#0E3A6E] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
           <div class="flex items-center gap-2.5">
             <span class="text-xl">🏅</span>
-            <span><strong>Total: 13 faixas × 2 sexos = 26 classificações oficiais!</strong> Cada atleta compete exclusivamente dentro da sua idade e sexo.</span>
+            <span><strong>Total: <span data-bind="numCategorias">13</span> faixas × 2 sexos = <span data-bind="totalDivisoes">26</span> classificações oficiais!</strong> Cada atleta compete exclusivamente dentro da sua idade e sexo.</span>
           </div>
           <span class="px-3 py-1 rounded-full bg-[#FFB703] text-[#051B38] text-[11px] font-black whitespace-nowrap">
             Premiação Separada F &amp; M
@@ -1307,17 +1177,17 @@
           </h2>
 
           <p class="text-sm sm:text-base text-sky-100 leading-relaxed max-w-xl">
-            Treino forte, união de equipe e constância nas águas abertas. Nos vemos na abertura da temporada em <strong class="text-white">14 de março</strong> — rumo ao pódio de final de ano da família <strong class="text-[#00F5D4]">ADCSBC</strong>!
+            Treino forte, união de equipe e constância nas águas abertas. Nos vemos na abertura da temporada em <strong class="text-white" id="aberturaDataSlide8">14/03</strong> — rumo ao pódio de final de ano da família <strong class="text-[#00F5D4]">ADCSBC</strong>!
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
             <div class="rounded-2xl bg-[#041833]/75 border border-[#00F5D4]/40 px-4 py-3.5">
               <div class="text-[11px] font-extrabold tracking-widest text-sky-300 uppercase mb-1">Gestão Técnica 2027</div>
-              <div class="text-base sm:text-lg font-black text-[#FFB703]">Treinadora Zezé Moreira</div>
+              <div class="text-base sm:text-lg font-black text-[#FFB703]">Treinadora <span data-bind="treinadora">Zezé Moreira</span></div>
             </div>
             <div class="rounded-2xl bg-[#041833]/75 border border-[#00F5D4]/40 px-4 py-3.5">
               <div class="text-[11px] font-extrabold tracking-widest text-sky-300 uppercase mb-1">Gestão Técnica 2027</div>
-              <div class="text-base sm:text-lg font-black text-[#FFB703]">Professor André Gianotti</div>
+              <div class="text-base sm:text-lg font-black text-[#FFB703]">Professor <span data-bind="professor">André Gianotti</span></div>
             </div>
           </div>
         </div>
@@ -1327,24 +1197,24 @@
           <span class="inline-block px-3 py-1 rounded-full bg-cyan-100 text-cyan-900 text-[11px] font-black tracking-wider uppercase mb-2.5">
             Guia Rápido do Atleta
           </span>
-          <h3 class="text-xl font-black mb-4">Circuito ADCSBC em 04 Pilares</h3>
+          <h3 class="text-xl font-black mb-4" data-bind="tituloPilares">Circuito ADCSBC em 04 Pilares</h3>
 
           <div class="space-y-2.5 text-xs sm:text-sm">
             <div class="flex items-start gap-3 p-3 rounded-xl bg-orange-50 border border-orange-200">
               <span class="text-lg shrink-0">📅</span>
-              <div><strong>6 Provas no Ano</strong><div class="text-xs text-slate-600">14/03, 08/05, 25/07, 12/09, 30/10 e 21/11</div></div>
+              <div><strong>6 Provas no Ano</strong><div class="text-xs text-slate-600" id="resumoDatasSlide8">14/03, 08/05, 25/07, 12/09, 30/10 e 21/11</div></div>
             </div>
             <div class="flex items-start gap-3 p-3 rounded-xl bg-cyan-50 border border-cyan-200">
               <span class="text-lg shrink-0">🏊</span>
-              <div><strong>13 Categorias (15 a 75+ anos)</strong><div class="text-xs text-slate-600">Classificação e premiação separadas F &amp; M</div></div>
+              <div><strong><span data-bind="numCategorias">13</span> Categorias (15 a 75+ anos)</strong><div class="text-xs text-slate-600">Classificação e premiação separadas F &amp; M</div></div>
             </div>
             <div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200">
               <span class="text-lg shrink-0">📊</span>
-              <div><strong>Pontuação: 100 • 80 • 65 pts</strong><div class="text-xs text-slate-600">Apenas 1º, 2º e 3º lugar + Bônus 6/6 (+50 pts)</div></div>
+              <div><strong>Pontuação: <span data-bind="p1">100</span> • <span data-bind="p2">80</span> • <span data-bind="p3">65</span> pts</strong><div class="text-xs text-slate-600">Apenas 1º, 2º e 3º lugar + Bônus 6/6 (+<span data-bind="bonus6">50</span> pts)</div></div>
             </div>
             <div class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
               <span class="text-lg shrink-0">🏆</span>
-              <div><strong>Troféus Exclusivos de Fim de Ano</strong><div class="text-xs text-slate-600">Mínimo de 4 etapas • Independente das provas</div></div>
+              <div><strong>Troféus Exclusivos de Fim de Ano</strong><div class="text-xs text-slate-600">Mínimo de <span data-bind="minimoEtapas">4</span> etapas • Independente das provas</div></div>
             </div>
           </div>
         </div>
@@ -1362,33 +1232,297 @@
     </div>
   </main>
 
-  <script>
-    // 6 Etapas Oficiais 2027
-    const ETAPAS = [
-      { num: 1, data: '14/03', nome: 'Circuito TH5', cor: '#FF6B35', desc: 'Abertura oficial da temporada ADCSBC 2027!' },
-      { num: 2, data: '08/05', nome: 'Circuito Ilha das Palmas', cor: '#00C2CB', desc: '1ª etapa no Circuito Ilha das Palmas!' },
-      { num: 3, data: '25/07', nome: 'Circuito TH5', cor: '#FF6B35', desc: 'Etapa de meio de temporada — momento de consolidar pontos!' },
-      { num: 4, data: '12/09', nome: 'Circuito TH5', cor: '#FF6B35', desc: 'Reta decisiva na briga pelos troféus do ano!' },
-      { num: 5, data: '30/10', nome: 'Circuito Ilha das Palmas', cor: '#00C2CB', desc: 'Penúltima parada — 2ª etapa Ilha das Palmas!' },
-      { num: 6, data: '21/11', nome: 'Igor - Circuito Paulista ★ Grande Final', cor: '#FFB703', desc: 'Encerramento da temporada e definição dos campeões 2027!' }
-    ];
 
-    // 13 Categorias Oficiais (todas com Feminino e Masculino separados)
-    const CATEGORIAS = [
-      '15 a 19 anos',
-      '20 a 24 anos',
-      '25 a 29 anos',
-      '30 a 34 anos',
-      '35 a 39 anos',
-      '40 a 44 anos',
-      '45 a 49 anos',
-      '50 a 54 anos',
-      '55 a 59 anos',
-      '60 a 64 anos',
-      '65 a 69 anos',
-      '70 a 74 anos',
-      '75 anos acima'
-    ];
+  <!-- =================================================================== -->
+  <!-- MODAL MODO ADMINISTRADOR (EDIÇÃO DE ETAPAS, PONTOS E CATEGORIAS)    -->
+  <!-- =================================================================== -->
+  <div id="modalAdm" class="no-print fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-5">
+    <div class="w-full max-w-3xl max-h-[90vh] bg-[#061D3D] border-2 border-cyan-400/40 rounded-3xl shadow-2xl flex flex-col overflow-hidden text-white">
+      <!-- Topo do Modal -->
+      <div class="px-5 py-4 bg-[#04142B] border-b border-white/10 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-400/50 text-amber-300 flex items-center justify-center text-base">⚙️</span>
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-white leading-tight">Painel Administrador • ADCSBC 2027</h3>
+            <p class="text-[11px] text-cyan-200/80 m-0">Edite etapas, datas, pontuação, regras e categorias do circuito</p>
+          </div>
+        </div>
+        <button onclick="fecharModalAdm()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black cursor-pointer">✕</button>
+      </div>
+
+      <!-- Tela de Senha ADM -->
+      <div id="admTelaLogin" class="p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-3xl">🔒</div>
+        <div>
+          <h4 class="text-lg font-black text-white mb-1">Acesso Restrito à Gestão</h4>
+          <p class="text-xs sm:text-sm text-sky-200/90 max-w-md m-0">
+            Digite a senha de administrador para liberar a edição das etapas, datas, pontuação e categorias.
+          </p>
+        </div>
+        <form onsubmit="entrarAdm(event)" class="w-full max-w-xs space-y-3">
+          <input id="inputSenhaAdm" type="password" placeholder="Digite a senha ADM" autocomplete="off"
+            class="w-full px-4 py-2.5 rounded-xl bg-[#04142B] border border-cyan-400/40 text-white text-center font-bold tracking-widest focus:outline-none focus:border-[#00F5D4]" />
+          <div id="erroSenhaAdm" class="hidden text-xs font-bold text-rose-300">Senha incorreta. Tente novamente.</div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#00C2CB] to-[#38BDF8] text-[#041833] font-black text-sm cursor-pointer hover:brightness-110 transition">
+            Entrar no Modo Administrador
+          </button>
+        </form>
+        <p class="text-[11px] text-slate-400 m-0">
+          Dica inicial para a comissão técnica: senha padrão <code class="px-1.5 py-0.5 rounded bg-white/10 text-amber-300">ADCSBC2027</code>
+        </p>
+      </div>
+
+      <!-- Conteúdo do Editor (liberado após login) -->
+      <div id="admConteudo" class="hidden flex-1 flex flex-col min-h-0">
+        <!-- Abas do Editor -->
+        <div class="px-4 py-2.5 bg-[#041833] border-b border-white/10 flex flex-wrap gap-1.5">
+          <button onclick="mudarAbaAdm('etapas')" id="aba-adm-etapas" class="px-3 py-1.5 rounded-xl text-xs font-black bg-[#00F5D4] text-[#041833] cursor-pointer">📅 Etapas (6)</button>
+          <button onclick="mudarAbaAdm('pontos')" id="aba-adm-pontos" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-sky-100 cursor-pointer">📊 Pontos &amp; Regras</button>
+          <button onclick="mudarAbaAdm('categorias')" id="aba-adm-categorias" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-sky-100 cursor-pointer">🏊 Categorias</button>
+          <button onclick="mudarAbaAdm('publicar')" id="aba-adm-publicar" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-amber-200 cursor-pointer">🚀 Publicar para Todos</button>
+        </div>
+
+        <!-- Corpo rolável -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+          <!-- ABA 1: ETAPAS -->
+          <div id="painel-adm-etapas" class="space-y-3"></div>
+
+          <!-- ABA 2: PONTOS E REGRAS -->
+          <div id="painel-adm-pontos" class="hidden space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <label class="block text-xs font-bold text-sky-200">
+                🥇 1º Lugar (pts)
+                <input id="adm-p1" type="number" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#04142B] border border-white/20 text-white font-black" />
+              </label>
+              <label class="block text-xs font-bold text-sky-200">
+                🥈 2º Lugar (pts)
+                <input id="adm-p2" type="number" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#04142B] border border-white/20 text-white font-black" />
+              </label>
+              <label class="block text-xs font-bold text-sky-200">
+                🥉 3º Lugar (pts)
+                <input id="adm-p3" type="number" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#04142B] border border-white/20 text-white font-black" />
+              </label>
+              <label class="block text-xs font-bold text-sky-200">
+                ⚡ Bônus 6/6 (pts)
+                <input id="adm-bonus6" type="number" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#04142B] border border-white/20 text-white font-black" />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block text-xs font-bold text-sky-200">
+                Mínimo de etapas para troféu
+                <input id="adm-minimo" type="number" min="1" max="6" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#04142B] border border-white/20 text-white font-bold" />
+              </label>
+              <label class="block text-xs font-bold text-sky-200">
+                Total aproximado de atletas
+                <input id="adm-atletas" type="text" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#04142B] border border-white/20 text-white font-bold" />
+              </label>
+              <label class="block text-xs font-bold text-sky-200">
+                Treinadora
+                <input id="adm-treinadora" type="text" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#04142B] border border-white/20 text-white font-bold" />
+              </label>
+              <label class="block text-xs font-bold text-sky-200">
+                Professor
+                <input id="adm-professor" type="text" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#04142B] border border-white/20 text-white font-bold" />
+              </label>
+            </div>
+
+            <label class="block text-xs font-bold text-sky-200">
+              Título do Guia Final (Slide 8)
+              <input id="adm-tituloPilares" type="text" class="mt-1 w-full px-3 py-2 rounded-xl bg-[#04142B] border border-white/20 text-white font-bold" />
+            </label>
+          </div>
+
+          <!-- ABA 3: CATEGORIAS -->
+          <div id="painel-adm-categorias" class="hidden space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs text-sky-200">Cada linha abaixo gera classificação <strong>Feminina e Masculina</strong> separada:</span>
+              <button onclick="adicionarCategoriaAdm()" class="px-3 py-1.5 rounded-xl bg-[#00F5D4] text-[#041833] text-xs font-black cursor-pointer">+ Adicionar</button>
+            </div>
+            <div id="listaCategoriasAdm" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- ABA 4: PUBLICAR PARA TODOS -->
+          <div id="painel-adm-publicar" class="hidden space-y-4">
+            <!-- Opção 1: Publicar direto no site via GitHub API -->
+            <div class="rounded-2xl bg-[#041833] border border-cyan-400/35 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-black text-[#00F5D4] m-0">🚀 Publicar Direto no Site Oficial (para todos os 80 atletas)</h4>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-black">AUTOMÁTICO</span>
+              </div>
+              <p class="text-xs text-sky-100/90 m-0 leading-relaxed">
+                Cole abaixo um <strong>GitHub Personal Access Token</strong> (criado uma única vez na sua conta <code>sousalopesgianotti-cmd</code> com permissão <em>Contents: Read &amp; Write</em> neste repositório). Ele fica salvo apenas neste navegador e publica o <code>config.json</code> direto no site oficial!
+              </p>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="adm-gh-token" type="password" placeholder="ghp_... ou github_pat_..." autocomplete="off"
+                  class="flex-1 px-3 py-2 rounded-xl bg-[#031124] border border-white/20 text-white text-xs font-mono" />
+                <button id="btnPublicarGitHub" onclick="publicarNoGitHub()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FF6B35] to-[#FFB703] text-[#041833] text-xs font-black cursor-pointer whitespace-nowrap hover:brightness-110">
+                  Publicar no Site Agora
+                </button>
+              </div>
+              <div id="statusPublicacaoGH" class="hidden text-xs font-bold rounded-xl px-3 py-2"></div>
+            </div>
+
+            <!-- Opção 2: Link compartilhável + Download JSON (sem token) -->
+            <div class="rounded-2xl bg-[#041833] border border-white/15 p-4 space-y-3">
+              <h4 class="text-sm font-black text-[#FFB703] m-0">🔗 Compartilhar sem Token ou Baixar Arquivo</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button onclick="copiarLinkComAlteracoes()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-cyan-400/20 border border-cyan-400/35 text-xs font-extrabold text-cyan-100 cursor-pointer">
+                  🔗 Copiar Link com Alterações (WhatsApp)
+                </button>
+                <button onclick="baixarConfigJson()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-amber-400/20 border border-amber-400/35 text-xs font-extrabold text-amber-100 cursor-pointer">
+                  ⬇️ Baixar config.json Atualizado
+                </button>
+              </div>
+              <div id="statusCompartilhar" class="hidden text-xs font-bold text-emerald-300"></div>
+            </div>
+
+            <!-- Restaurar padrão -->
+            <div class="flex justify-end">
+              <button onclick="restaurarPadraoOficial()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-bold cursor-pointer">
+                ↺ Restaurar Padrão Oficial do Site
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rodapé fixo do Modal -->
+        <div class="px-5 py-3.5 bg-[#04142B] border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <span id="msgSalvoAdm" class="text-xs font-bold text-emerald-300"></span>
+          <div class="flex items-center gap-2">
+            <button onclick="fecharModalAdm()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white cursor-pointer">
+              Fechar
+            </button>
+            <button onclick="aplicarEdicoesDoModal()" class="px-4 py-2 rounded-xl bg-[#00F5D4] text-[#041833] text-xs font-black cursor-pointer hover:brightness-110 shadow">
+              ✓ Aplicar Alterações na Tela
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SENHA_ADM = 'ADCSBC2027';
+    const STORAGE_KEY_CFG = 'adcsbc_2027_config_v1';
+    const STORAGE_KEY_GH = 'adcsbc_2027_gh_token';
+    const GH_REPO = 'sousalopesgianotti-cmd/circuito-adcsbc-maratona-aquatica-2027';
+
+    // Configuração padrão embutida (fallback offline + espelho de config.json)
+    const CONFIG_PADRAO = {
+  "ano": "2027",
+  "treinadora": "Zezé Moreira",
+  "professor": "André Gianotti",
+  "totalAtletas": "80",
+  "minimoEtapas": 4,
+  "tituloPilares": "Circuito ADCSBC em 04 Pilares",
+  "pontuacao": {
+    "p1": 100,
+    "p2": 80,
+    "p3": 65,
+    "bonus6": 50
+  },
+  "etapas": [
+    {
+      "num": 1,
+      "data": "14/03",
+      "mes": "Março 2027",
+      "nome": "Circuito TH5",
+      "selo": "TH5",
+      "seloCurto": "TH5",
+      "tipo": "th5",
+      "cor": "#FF6B35",
+      "subtitulo": "🌊 Abertura Oficial da Temporada",
+      "desc": "Abertura oficial da temporada ADCSBC 2027!",
+      "final": false
+    },
+    {
+      "num": 2,
+      "data": "08/05",
+      "mes": "Maio 2027",
+      "nome": "Circuito Ilha das Palmas",
+      "selo": "ILHA DAS PALMAS",
+      "seloCurto": "Palmas",
+      "tipo": "ilha",
+      "cor": "#00C2CB",
+      "subtitulo": "🏝️ 1ª Parada Ilha das Palmas",
+      "desc": "1ª etapa no Circuito Ilha das Palmas!",
+      "final": false
+    },
+    {
+      "num": 3,
+      "data": "25/07",
+      "mes": "Julho 2027",
+      "nome": "Circuito TH5",
+      "selo": "TH5",
+      "seloCurto": "TH5",
+      "tipo": "th5",
+      "cor": "#FF6B35",
+      "subtitulo": "⚡ Virada de Meio de Ano",
+      "desc": "Etapa de meio de temporada — momento de consolidar pontos!",
+      "final": false
+    },
+    {
+      "num": 4,
+      "data": "12/09",
+      "mes": "Setembro 2027",
+      "nome": "Circuito TH5",
+      "selo": "TH5",
+      "seloCurto": "TH5",
+      "tipo": "th5",
+      "cor": "#FF6B35",
+      "subtitulo": "🔥 Reta Decisiva do Ranking",
+      "desc": "Reta decisiva na briga pelos troféus do ano!",
+      "final": false
+    },
+    {
+      "num": 5,
+      "data": "30/10",
+      "mes": "Outubro 2027",
+      "nome": "Circuito Ilha das Palmas",
+      "selo": "ILHA DAS PALMAS",
+      "seloCurto": "Palmas",
+      "tipo": "ilha",
+      "cor": "#00C2CB",
+      "subtitulo": "🎯 Penúltima Parada do Ano",
+      "desc": "Penúltima parada — 2ª etapa Ilha das Palmas!",
+      "final": false
+    },
+    {
+      "num": 6,
+      "data": "21/11",
+      "mes": "Novembro 2027",
+      "nome": "Igor - Circuito Paulista",
+      "selo": "PAULISTA ★",
+      "seloCurto": "Igor",
+      "tipo": "igor",
+      "cor": "#FFB703",
+      "subtitulo": "🏆 Encerramento & Definição do Pódio",
+      "desc": "Encerramento da temporada e definição dos campeões 2027!",
+      "final": true
+    }
+  ],
+  "categorias": [
+    "15 a 19 anos",
+    "20 a 24 anos",
+    "25 a 29 anos",
+    "30 a 34 anos",
+    "35 a 39 anos",
+    "40 a 44 anos",
+    "45 a 49 anos",
+    "50 a 54 anos",
+    "55 a 59 anos",
+    "60 a 64 anos",
+    "65 a 69 anos",
+    "70 a 74 anos",
+    "75 anos acima"
+  ]
+};
+
+    let CONFIG = JSON.parse(JSON.stringify(CONFIG_PADRAO));
+    let ETAPAS = CONFIG.etapas;
+    let CATEGORIAS = CONFIG.categorias;
+    let PONTOS = { 1: CONFIG.pontuacao.p1, 2: CONFIG.pontuacao.p2, 3: CONFIG.pontuacao.p3, 0: 0 };
 
     const NOMES_SLIDES = [
       { curto: '1. Capa', completo: '1. Capa' },
@@ -1409,7 +1543,13 @@
 
     let slideAtual = 0;
     let verTodos = false;
+    let paradaCapaSelecionada = 0;
+    let filtroCalendarioAtual = 'todas';
+    let filtroSexo = 'ambos';
+    let resultadosSim = [1, 2, 1, 3, 2, 1];
+    let admAutenticado = false;
 
+    // Montar abas de navegação
     NOMES_SLIDES.forEach((nome, idx) => {
       const btn = document.createElement('button');
       btn.innerHTML = `<span class="md:hidden">${nome.curto}</span><span class="hidden md:inline">${nome.completo}</span>`;
@@ -1451,7 +1591,8 @@
 
       document.body.classList.add('desktop-fit');
       const hdr = document.querySelector('header');
-      const hdrH = hdr ? hdr.getBoundingClientRect().height : 88;
+      const faixa = document.getElementById('faixaRascunhoAdm');
+      const hdrH = (hdr ? hdr.getBoundingClientRect().height : 88) + (faixa && !faixa.classList.contains('hidden') ? faixa.getBoundingClientRect().height : 0);
       document.documentElement.style.setProperty('--hdr-h', `${Math.ceil(hdrH)}px`);
 
       const ativo = slides[slideAtual];
@@ -1493,48 +1634,209 @@
       }, 150);
     }
 
+    // ===================================================================
+    // APLICAÇÃO DINÂMICA DA CONFIGURAÇÃO EM TODOS OS 8 SLIDES
+    // ===================================================================
+    function aplicarConfiguracao(cfg) {
+      CONFIG = cfg;
+      ETAPAS = CONFIG.etapas;
+      CATEGORIAS = CONFIG.categorias;
+      PONTOS = { 1: Number(CONFIG.pontuacao.p1) || 100, 2: Number(CONFIG.pontuacao.p2) || 80, 3: Number(CONFIG.pontuacao.p3) || 65, 0: 0 };
+
+      // 1. Bindings de texto simples
+      const mapa = {
+        ano: CONFIG.ano,
+        treinadora: CONFIG.treinadora,
+        professor: CONFIG.professor,
+        totalAtletas: CONFIG.totalAtletas,
+        minimoEtapas: CONFIG.minimoEtapas,
+        tituloPilares: CONFIG.tituloPilares,
+        p1: CONFIG.pontuacao.p1,
+        p2: CONFIG.pontuacao.p2,
+        p3: CONFIG.pontuacao.p3,
+        bonus6: CONFIG.pontuacao.bonus6,
+        numCategorias: CATEGORIAS.length,
+        totalDivisoes: CATEGORIAS.length * 2
+      };
+      document.querySelectorAll('[data-bind]').forEach(el => {
+        const k = el.getAttribute('data-bind');
+        if (mapa[k] !== undefined) el.textContent = mapa[k];
+      });
+
+      // Atualiza label da aba 6
+      const aba6 = menuSlides.children[5];
+      if (aba6) {
+        aba6.innerHTML = `<span class="md:hidden">6. Categ.</span><span class="hidden md:inline">6. Categorias (${CATEGORIAS.length})</span>`;
+      }
+
+      // 2. Capa Desktop SVG (6 paradas)
+      ETAPAS.forEach((e, idx) => {
+        const dEl = document.getElementById(`svg-s${idx}-data`);
+        const nEl = document.getElementById(`svg-s${idx}-nome`);
+        if (dEl) dEl.textContent = e.data;
+        if (nEl) nEl.textContent = e.nome;
+      });
+
+      // 3. Capa Mobile (grade 2x3)
+      const mobGrid = document.getElementById('mobileCapaGrid');
+      if (mobGrid) {
+        mobGrid.innerHTML = '';
+        ETAPAS.forEach((e, idx) => {
+          const isFinal = !!e.final || idx === 5;
+          const isAqua = e.cor === '#00C2CB';
+          const borderCls = isFinal
+            ? 'bg-gradient-to-br from-[#1D2B4E] to-[#5C3B07] border-2 border-[#FFB703] border-l-4 border-l-[#FFB703]'
+            : isAqua
+              ? 'bg-[#07264D] border border-[#00F5D4]/70 border-l-4 border-l-[#00F5D4]'
+              : 'bg-[#07264D] border border-[#FF6B35]/70 border-l-4 border-l-[#FF6B35]';
+          const badgeStyle = isFinal
+            ? 'bg-[#FFB703] text-[#041833]'
+            : isAqua
+              ? 'bg-[#00F5D4] text-[#041833]'
+              : 'bg-[#FF6B35] text-white';
+          const dateColor = isFinal ? 'text-[#FFE066]' : isAqua ? 'text-[#00F5D4]' : 'text-[#FFB703]';
+          const btn = document.createElement('button');
+          btn.className = `text-left rounded-xl ${borderCls} p-2.5 cursor-pointer`;
+          btn.onclick = () => selecionarParada(idx);
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="px-1.5 py-0.5 rounded ${badgeStyle} text-[10px] font-black">${isFinal ? 'E' + e.num + ' ★' : 'E' + e.num}</span>
+              <span class="text-base font-black ${dateColor}">${e.data}</span>
+            </div>
+            <div class="text-xs font-extrabold text-white leading-tight">${e.nome}</div>
+          `;
+          mobGrid.appendChild(btn);
+        });
+      }
+
+      selecionarParada(paradaCapaSelecionada);
+      renderCalendario();
+      renderCategorias();
+      renderSimulador();
+
+      // 4. Desempate Slide 5 + Resumo de Datas Slide 8
+      const etapaFinal = ETAPAS[ETAPAS.length - 1];
+      const finalEl = document.getElementById('finalDesempate');
+      if (finalEl && etapaFinal) finalEl.textContent = `${etapaFinal.data} — ${etapaFinal.nome}`;
+
+      const datasEl = document.getElementById('resumoDatasSlide8');
+      if (datasEl && ETAPAS.length > 1) {
+        const lista = ETAPAS.map(e => e.data);
+        datasEl.textContent = lista.slice(0, -1).join(', ') + ' e ' + lista[lista.length - 1];
+      }
+      const abEl = document.getElementById('aberturaDataSlide8');
+      if (abEl && ETAPAS[0]) abEl.textContent = ETAPAS[0].data;
+
+      requestAnimationFrame(ajustarTelaDesktop);
+    }
+
     // Capa interativa
     function selecionarParada(idx) {
-      const e = ETAPAS[idx];
+      paradaCapaSelecionada = idx;
+      const e = ETAPAS[idx] || ETAPAS[0];
       document.querySelectorAll('.stop-node').forEach(n => {
         n.classList.toggle('active-stop', Number(n.dataset.stop) === idx);
       });
       const badge = document.getElementById('badgeParadaCapa');
       const texto = document.getElementById('textoParadaCapa');
+      if (!badge || !texto || !e) return;
       badge.textContent = `ETAPA ${e.num}`;
       badge.style.background = e.cor;
-      badge.style.color = idx === 5 || idx === 1 || idx === 4 ? '#041833' : '#FFFFFF';
-      texto.textContent = `${e.data}/2027 — ${e.nome} • ${e.desc}`;
+      badge.style.color = (e.cor === '#FFB703' || e.cor === '#00C2CB') ? '#041833' : '#FFFFFF';
+      texto.textContent = `${e.data}/${CONFIG.ano} — ${e.nome}${e.final ? ' ★ Grande Final' : ''} • ${e.desc}`;
     }
 
-    // Filtro do calendário (Slide 3)
-    function filtrarEtapas(filtro) {
-      document.querySelectorAll('.etapa-card').forEach(c => {
-        const ativo = filtro === 'todas' || c.dataset.tipo === filtro;
-        c.style.opacity = ativo ? '1' : '0.28';
-        c.style.transform = ativo ? 'scale(1)' : 'scale(0.97)';
+    // Slide 3 — Calendário dinâmico com filtros automáticos
+    function renderCalendario() {
+      const filtrosWrap = document.getElementById('calendarioFiltros');
+      const grid = document.getElementById('calendarioGrid');
+      const resumoEl = document.getElementById('calendarioResumo');
+      if (!filtrosWrap || !grid) return;
+
+      // Agrupar circuitos únicos pelos nomes para filtros e resumo
+      const contagem = {};
+      const coresPorNome = {};
+      ETAPAS.forEach(e => {
+        contagem[e.nome] = (contagem[e.nome] || 0) + 1;
+        coresPorNome[e.nome] = e.cor;
       });
-      ['todas', 'th5', 'ilha', 'igor'].forEach(f => {
-        const b = document.getElementById(`flt-${f}`);
-        if (f === filtro) {
-          b.className = 'px-3.5 py-1.5 rounded-full text-xs font-black bg-[#00F5D4] text-[#041731] cursor-pointer transition';
-        } else {
-          b.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white/10 text-white border border-white/25 hover:bg-white/20 cursor-pointer transition';
-        }
+      const nomesUnicos = Object.keys(contagem);
+
+      if (resumoEl) {
+        resumoEl.textContent = nomesUnicos.map(n => `${contagem[n]} etapa${contagem[n] > 1 ? 's' : ''} ${n}`).join(' + ');
+      }
+
+      // Filtros
+      filtrosWrap.innerHTML = '';
+      const btnTodas = document.createElement('button');
+      btnTodas.textContent = `Todas (${ETAPAS.length})`;
+      btnTodas.className = filtroCalendarioAtual === 'todas'
+        ? 'px-3.5 py-1.5 rounded-full text-xs font-black bg-[#00F5D4] text-[#041731] cursor-pointer transition'
+        : 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white/10 text-white border border-white/25 hover:bg-white/20 cursor-pointer transition';
+      btnTodas.onclick = () => { filtroCalendarioAtual = 'todas'; renderCalendario(); };
+      filtrosWrap.appendChild(btnTodas);
+
+      nomesUnicos.forEach(nome => {
+        const b = document.createElement('button');
+        const ativo = filtroCalendarioAtual === nome;
+        b.textContent = `● ${nome} (${contagem[nome]})`;
+        b.className = ativo
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-black bg-[#00F5D4] text-[#041731] cursor-pointer transition'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-white/10 text-white border border-white/25 hover:bg-white/20 cursor-pointer transition';
+        b.onclick = () => { filtroCalendarioAtual = nome; renderCalendario(); };
+        filtrosWrap.appendChild(b);
+      });
+
+      // Cards das 6 etapas
+      grid.innerHTML = '';
+      ETAPAS.forEach((e, idx) => {
+        const isFinal = !!e.final || idx === 5;
+        const isAqua = e.cor === '#00C2CB';
+        const numStr = String(e.num).padStart(2, '0');
+        const visivel = filtroCalendarioAtual === 'todas' || filtroCalendarioAtual === e.nome;
+        const dataFmt = e.data.includes('/') ? e.data.replace('/', ' / ') : e.data;
+
+        const cardCls = isFinal
+          ? 'bg-gradient-to-br from-[#1B2B52] to-[#52370B] border-2 border-[#FFB703] border-t-[6px] border-t-[#FFB703]'
+          : isAqua
+            ? 'bg-[#072246]/95 border-2 border-white/15 border-t-[6px] border-t-[#00F5D4]'
+            : 'bg-[#072246]/95 border-2 border-white/15 border-t-[6px] border-t-[#FF6B35]';
+
+        const pillCls = isFinal
+          ? 'bg-[#FFB703] text-[#041731]'
+          : isAqua
+            ? 'bg-[#00F5D4] text-[#041731]'
+            : 'bg-[#FF6B35] text-white';
+
+        const card = document.createElement('div');
+        card.className = `etapa-card rounded-2xl p-5 shadow-xl transition ${cardCls}`;
+        card.style.opacity = visivel ? '1' : '0.28';
+        card.style.transform = visivel ? 'scale(1)' : 'scale(0.97)';
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-black tracking-widest ${isFinal ? 'text-[#FFB703]' : 'text-slate-300'}">ETAPA ${numStr}${isFinal ? ' • FINAL' : ''}</span>
+            <span class="px-2.5 py-0.5 rounded-full ${pillCls} text-[11px] font-black">${e.selo}</span>
+          </div>
+          <div class="text-3xl sm:text-4xl font-black ${isFinal ? 'text-[#FFB703]' : 'text-white'} leading-none">${dataFmt}</div>
+          <div class="text-xs font-bold tracking-widest ${isFinal ? 'text-amber-200' : 'text-sky-300'} uppercase mt-1 mb-3">${e.mes}</div>
+          <div class="text-lg font-extrabold text-white">${e.nome}</div>
+          <div class="mt-3 px-3 py-1.5 rounded-lg ${isFinal ? 'bg-[#FFB703]/20 font-bold text-amber-100' : 'bg-white/10 font-semibold text-sky-100'} text-xs">
+            ${e.subtitulo}
+          </div>
+        `;
+        grid.appendChild(card);
       });
     }
 
-    // Grade das 13 Categorias (Slide 6)
-    let filtroSexo = 'ambos';
+    // Slide 6 — Categorias dinâmicas
     function filtrarSexo(modo) {
       filtroSexo = modo;
       ['ambos', 'fem', 'masc'].forEach(m => {
         const b = document.getElementById(`sex-${m}`);
-        if (m === modo) {
-          b.className = 'px-3 py-1 rounded-full text-xs font-black bg-[#051B38] text-[#00F5D4] cursor-pointer transition';
-        } else {
-          b.className = 'px-3 py-1 rounded-full text-xs font-extrabold text-slate-600 hover:bg-slate-100 cursor-pointer transition';
-        }
+        if (!b) return;
+        b.className = m === modo
+          ? 'px-3 py-1 rounded-full text-xs font-black bg-[#051B38] text-[#00F5D4] cursor-pointer transition'
+          : 'px-3 py-1 rounded-full text-xs font-extrabold text-slate-600 hover:bg-slate-100 cursor-pointer transition';
       });
       renderCategorias();
       requestAnimationFrame(ajustarTelaDesktop);
@@ -1542,10 +1844,11 @@
 
     function renderCategorias() {
       const wrap = document.getElementById('gridCategorias');
+      if (!wrap) return;
       wrap.innerHTML = '';
       CATEGORIAS.forEach((cat, i) => {
         const num = String(i + 1).padStart(2, '0');
-        const isLast = i === CATEGORIAS.length - 1;
+        const isLast = i === CATEGORIAS.length - 1 && CATEGORIAS.length % 2 === 1;
         const card = document.createElement('div');
         card.className =
           'rounded-xl bg-white px-4 py-2.5 shadow-sm border border-sky-100 flex items-center justify-between gap-2 ' +
@@ -1573,22 +1876,22 @@
       });
     }
 
-    // Simulador Interativo de Pontuação (100 / 80 / 65 + Bônus 6/6)
-    const PONTOS = { 1: 100, 2: 80, 3: 65, 0: 0 };
-    let resultadosSim = [1, 2, 1, 3, 2, 1];
-
+    // Slide 5 — Simulador Interativo ao Vivo
     function renderSimulador() {
       const grid = document.getElementById('gridSimulador');
+      if (!grid) return;
       grid.innerHTML = '';
 
       resultadosSim.forEach((pos, idx) => {
         const e = ETAPAS[idx];
+        if (!e) return;
         const card = document.createElement('div');
         card.className = 'rounded-xl bg-slate-50 border border-slate-200 p-2.5 flex flex-col gap-2';
 
         const topo = document.createElement('div');
         topo.className = 'flex items-center justify-between text-[11px] font-extrabold';
-        topo.innerHTML = `<span class="text-[#051B38]">E${e.num} • ${e.data}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-black" style="background:${e.cor}22;color:${e.cor === '#00C2CB' ? '#0E7490' : e.cor === '#FFB703' ? '#B45309' : '#C2410C'}">${e.cor === '#00C2CB' ? 'Palmas' : e.cor === '#FFB703' ? 'Igor' : 'TH5'}</span>`;
+        const corTxt = e.cor === '#00C2CB' ? '#0E7490' : e.cor === '#FFB703' ? '#B45309' : '#C2410C';
+        topo.innerHTML = `<span class="text-[#051B38]">E${e.num} • ${e.data}</span><span class="px-1.5 py-0.5 rounded text-[10px] font-black" style="background:${e.cor}22;color:${corTxt}">${e.seloCurto || e.selo}</span>`;
         card.appendChild(topo);
 
         const btns = document.createElement('div');
@@ -1611,12 +1914,13 @@
         grid.appendChild(card);
       });
 
-      const usaBonus = true;
-      const base = resultadosSim.reduce((acc, r) => acc + PONTOS[r], 0);
+      const bonusVal = Number(CONFIG.pontuacao.bonus6) || 0;
+      const minEt = Number(CONFIG.minimoEtapas) || 4;
+      const base = resultadosSim.reduce((acc, r) => acc + (PONTOS[r] || 0), 0);
       const etapasFeitas = resultadosSim.filter(r => r > 0).length;
-      const bonus = usaBonus && etapasFeitas === 6 ? 50 : 0;
+      const bonus = etapasFeitas === ETAPAS.length ? bonusVal : 0;
       const total = base + bonus;
-      const maxPts = usaBonus ? 650 : 600;
+      const maxPts = (PONTOS[1] * ETAPAS.length) + bonusVal;
 
       const c1 = resultadosSim.filter(r => r === 1).length;
       const c2 = resultadosSim.filter(r => r === 2).length;
@@ -1624,44 +1928,396 @@
 
       document.getElementById('totalPontosSim').textContent = total;
       document.getElementById('resumoColocacoes').textContent =
-        `${c1}× 1º • ${c2}× 2º • ${c3}× 3º` + (bonus > 0 ? ' • +50 pts Bônus 6/6' : '');
-      document.getElementById('barraPontosSim').style.width = `${Math.round((total / maxPts) * 100)}%`;
+        `${c1}× 1º • ${c2}× 2º • ${c3}× 3º` + (bonus > 0 ? ` • +${bonus} pts Bônus 6/6` : '');
+      document.getElementById('barraPontosSim').style.width = `${Math.min(100, Math.round((total / (maxPts || 1)) * 100))}%`;
       document.getElementById('maxPontosLbl').textContent = `Máximo: ${maxPts} pts`;
 
       const stEl = document.getElementById('statusElegibilidade');
-      if (etapasFeitas === 6 && bonus > 0) {
+      if (etapasFeitas === ETAPAS.length && bonus > 0) {
         stEl.className = 'text-emerald-300';
-        stEl.textContent = '✅ 6/6 etapas — Elegível ao Troféu + Bônus Assiduidade (+50 pts)!';
-      } else if (etapasFeitas >= 4) {
+        stEl.textContent = `✅ ${etapasFeitas}/${ETAPAS.length} etapas — Elegível ao Troféu + Bônus Assiduidade (+${bonus} pts)!`;
+      } else if (etapasFeitas >= minEt) {
         stEl.className = 'text-cyan-300';
-        stEl.textContent = `✅ ${etapasFeitas}/6 etapas pontuadas — Elegível ao Troféu (mínimo 4 etapas)!`;
+        stEl.textContent = `✅ ${etapasFeitas}/${ETAPAS.length} etapas pontuadas — Elegível ao Troféu (mínimo ${minEt} etapas)!`;
       } else {
         stEl.className = 'text-amber-300';
-        stEl.textContent = `⚠️ ${etapasFeitas}/6 etapas pontuadas — Faltam ${4 - etapasFeitas} etapa(s) para o mínimo oficial de 4 etapas.`;
+        stEl.textContent = `⚠️ ${etapasFeitas}/${ETAPAS.length} etapas pontuadas — Faltam ${minEt - etapasFeitas} etapa(s) para o mínimo oficial de ${minEt} etapas.`;
       }
     }
 
     function resetarSimulador() {
       resultadosSim = [1, 2, 1, 3, 2, 1];
-      
       renderSimulador();
       requestAnimationFrame(ajustarTelaDesktop);
     }
 
+    // ===================================================================
+    // PAINEL ADMINISTRADOR (LOGIN, EDIÇÃO, COMPARTILHAMENTO E GITHUB API)
+    // ===================================================================
+    let rascunhoAdm = null;
+
+    function abrirModalAdm(abaInicial) {
+      const modal = document.getElementById('modalAdm');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('erroSenhaAdm').classList.add('hidden');
+      document.getElementById('msgSalvoAdm').textContent = '';
+
+      if (admAutenticado) {
+        mostrarEditorAdm(abaInicial || 'etapas');
+      } else {
+        document.getElementById('admTelaLogin').classList.remove('hidden');
+        document.getElementById('admConteudo').classList.add('hidden');
+        setTimeout(() => document.getElementById('inputSenhaAdm').focus(), 80);
+      }
+    }
+
+    function fecharModalAdm() {
+      const modal = document.getElementById('modalAdm');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function entrarAdm(ev) {
+      ev.preventDefault();
+      const val = (document.getElementById('inputSenhaAdm').value || '').trim();
+      if (val.toUpperCase() === SENHA_ADM) {
+        admAutenticado = true;
+        document.getElementById('inputSenhaAdm').value = '';
+        mostrarEditorAdm('etapas');
+      } else {
+        document.getElementById('erroSenhaAdm').classList.remove('hidden');
+      }
+    }
+
+    function mostrarEditorAdm(aba) {
+      rascunhoAdm = JSON.parse(JSON.stringify(CONFIG));
+      document.getElementById('admTelaLogin').classList.add('hidden');
+      document.getElementById('admConteudo').classList.remove('hidden');
+      preencherCamposAdm();
+      mudarAbaAdm(aba || 'etapas');
+    }
+
+    function mudarAbaAdm(aba) {
+      ['etapas', 'pontos', 'categorias', 'publicar'].forEach(id => {
+        const p = document.getElementById(`painel-adm-${id}`);
+        const b = document.getElementById(`aba-adm-${id}`);
+        if (p) p.classList.toggle('hidden', id !== aba);
+        if (b) {
+          b.className = id === aba
+            ? 'px-3 py-1.5 rounded-xl text-xs font-black bg-[#00F5D4] text-[#041833] cursor-pointer'
+            : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-sky-100 hover:bg-white/20 cursor-pointer';
+        }
+      });
+    }
+
+    function preencherCamposAdm() {
+      // 1. Etapas
+      const wrapEtapas = document.getElementById('painel-adm-etapas');
+      wrapEtapas.innerHTML = '';
+      rascunhoAdm.etapas.forEach((e, idx) => {
+        const box = document.createElement('div');
+        box.className = 'rounded-2xl bg-[#041833] border border-white/15 p-3.5 space-y-2.5';
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-[#FFB703]">ETAPA 0${e.num}${e.final ? ' ★ GRANDE FINAL' : ''}</span>
+            <select data-et="${idx}" data-campo="cor" class="px-2 py-1 rounded-lg bg-[#031124] border border-white/20 text-[11px] font-bold text-white">
+              <option value="#FF6B35" ${e.cor === '#FF6B35' ? 'selected' : ''}>🟠 Laranja (TH5)</option>
+              <option value="#00C2CB" ${e.cor === '#00C2CB' ? 'selected' : ''}>🔵 Turquesa (Ilha das Palmas)</option>
+              <option value="#FFB703" ${e.cor === '#FFB703' ? 'selected' : ''}>🟡 Dourado (Final / Destaque)</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label class="text-[11px] font-bold text-sky-200">Data (ex.: 14/03)
+              <input data-et="${idx}" data-campo="data" value="${e.data}" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[#031124] border border-white/20 text-white font-black text-xs" />
+            </label>
+            <label class="text-[11px] font-bold text-sky-200">Mês / Ano
+              <input data-et="${idx}" data-campo="mes" value="${e.mes}" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[#031124] border border-white/20 text-white font-bold text-xs" />
+            </label>
+            <label class="col-span-2 text-[11px] font-bold text-sky-200">Nome da Competição
+              <input data-et="${idx}" data-campo="nome" value="${e.nome}" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[#031124] border border-white/20 text-white font-bold text-xs" />
+            </label>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <label class="text-[11px] font-bold text-sky-200">Selo do Card
+              <input data-et="${idx}" data-campo="selo" value="${e.selo}" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[#031124] border border-white/20 text-white font-bold text-xs" />
+            </label>
+            <label class="text-[11px] font-bold text-sky-200">Selo Curto (Simulador)
+              <input data-et="${idx}" data-campo="seloCurto" value="${e.seloCurto || e.selo}" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[#031124] border border-white/20 text-white font-bold text-xs" />
+            </label>
+            <label class="col-span-2 sm:col-span-1 text-[11px] font-bold text-sky-200">Frase do Card
+              <input data-et="${idx}" data-campo="subtitulo" value="${e.subtitulo}" class="mt-1 w-full px-2.5 py-1.5 rounded-lg bg-[#031124] border border-white/20 text-white text-xs" />
+            </label>
+          </div>
+        `;
+        wrapEtapas.appendChild(box);
+      });
+
+      // 2. Pontos e Regras
+      document.getElementById('adm-p1').value = rascunhoAdm.pontuacao.p1;
+      document.getElementById('adm-p2').value = rascunhoAdm.pontuacao.p2;
+      document.getElementById('adm-p3').value = rascunhoAdm.pontuacao.p3;
+      document.getElementById('adm-bonus6').value = rascunhoAdm.pontuacao.bonus6;
+      document.getElementById('adm-minimo').value = rascunhoAdm.minimoEtapas;
+      document.getElementById('adm-atletas').value = rascunhoAdm.totalAtletas;
+      document.getElementById('adm-treinadora').value = rascunhoAdm.treinadora;
+      document.getElementById('adm-professor').value = rascunhoAdm.professor;
+      document.getElementById('adm-tituloPilares').value = rascunhoAdm.tituloPilares;
+
+      // 3. Categorias
+      renderCategoriasAdm();
+
+      // 4. Token GitHub salvo localmente (se existir)
+      try {
+        document.getElementById('adm-gh-token').value = localStorage.getItem(STORAGE_KEY_GH) || '';
+      } catch (_) {}
+    }
+
+    function renderCategoriasAdm() {
+      const wrap = document.getElementById('listaCategoriasAdm');
+      wrap.innerHTML = '';
+      rascunhoAdm.categorias.forEach((cat, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-1.5';
+        row.innerHTML = `
+          <span class="text-[11px] font-black text-cyan-300 w-6">${String(idx + 1).padStart(2, '0')}</span>
+          <input data-cat-idx="${idx}" value="${cat}" class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#04142B] border border-white/20 text-white text-xs font-bold" />
+          <button onclick="removerCategoriaAdm(${idx})" class="px-2 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 text-xs font-black cursor-pointer" title="Remover">✕</button>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    function lerFormularioParaRascunho() {
+      document.querySelectorAll('[data-et]').forEach(el => {
+        const idx = Number(el.getAttribute('data-et'));
+        const campo = el.getAttribute('data-campo');
+        if (rascunhoAdm.etapas[idx]) rascunhoAdm.etapas[idx][campo] = el.value.trim();
+      });
+      rascunhoAdm.pontuacao.p1 = Number(document.getElementById('adm-p1').value) || 100;
+      rascunhoAdm.pontuacao.p2 = Number(document.getElementById('adm-p2').value) || 80;
+      rascunhoAdm.pontuacao.p3 = Number(document.getElementById('adm-p3').value) || 65;
+      rascunhoAdm.pontuacao.bonus6 = Number(document.getElementById('adm-bonus6').value) || 0;
+      rascunhoAdm.minimoEtapas = Math.max(1, Math.min(6, Number(document.getElementById('adm-minimo').value) || 4));
+      rascunhoAdm.totalAtletas = document.getElementById('adm-atletas').value.trim() || '80';
+      rascunhoAdm.treinadora = document.getElementById('adm-treinadora').value.trim() || 'Zezé Moreira';
+      rascunhoAdm.professor = document.getElementById('adm-professor').value.trim() || 'André Gianotti';
+      rascunhoAdm.tituloPilares = document.getElementById('adm-tituloPilares').value.trim() || 'Circuito ADCSBC em 04 Pilares';
+
+      const cats = [];
+      document.querySelectorAll('[data-cat-idx]').forEach(el => {
+        const v = el.value.trim();
+        if (v) cats.push(v);
+      });
+      if (cats.length > 0) rascunhoAdm.categorias = cats;
+      return JSON.parse(JSON.stringify(rascunhoAdm));
+    }
+
+    function adicionarCategoriaAdm() {
+      lerFormularioParaRascunho();
+      rascunhoAdm.categorias.push('Nova categoria');
+      renderCategoriasAdm();
+    }
+
+    function removerCategoriaAdm(idx) {
+      lerFormularioParaRascunho();
+      if (rascunhoAdm.categorias.length <= 1) return;
+      rascunhoAdm.categorias.splice(idx, 1);
+      renderCategoriasAdm();
+    }
+
+    function aplicarEdicoesDoModal() {
+      const novaCfg = lerFormularioParaRascunho();
+      aplicarConfiguracao(novaCfg);
+      try { localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(novaCfg)); } catch (_) {}
+      mostrarFaixaAdm('✏️ Prévia ADM ativa (alterações salvas neste navegador). Clique em "Publicar" para atualizar para todos os atletas.');
+      document.getElementById('msgSalvoAdm').textContent = '✓ Alterações aplicadas na tela!';
+    }
+
+    function mostrarFaixaAdm(txt) {
+      const f = document.getElementById('faixaRascunhoAdm');
+      const t = document.getElementById('textoFaixaAdm');
+      if (t && txt) t.textContent = txt;
+      if (f) f.classList.remove('hidden');
+      requestAnimationFrame(ajustarTelaDesktop);
+    }
+
+    function restaurarPadraoOficial() {
+      try { localStorage.removeItem(STORAGE_KEY_CFG); } catch (_) {}
+      const f = document.getElementById('faixaRascunhoAdm');
+      if (f) f.classList.add('hidden');
+      // Limpar ?cfg= da URL se existir
+      if (window.location.search.includes('cfg=')) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('cfg');
+        window.history.replaceState({}, '', url.toString());
+      }
+      carregarConfiguracaoOficial();
+      if (admAutenticado) {
+        setTimeout(() => {
+          rascunhoAdm = JSON.parse(JSON.stringify(CONFIG));
+          preencherCamposAdm();
+          document.getElementById('msgSalvoAdm').textContent = '↺ Padrão oficial restaurado!';
+        }, 250);
+      }
+    }
+
+    function baixarConfigJson() {
+      const cfg = lerFormularioParaRascunho();
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'config.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      const st = document.getElementById('statusCompartilhar');
+      st.textContent = '✅ config.json baixado! Suba esse arquivo no GitHub para atualizar o site oficial.';
+      st.classList.remove('hidden');
+    }
+
+    function copiarLinkComAlteracoes() {
+      const cfg = lerFormularioParaRascunho();
+      aplicarEdicoesDoModal();
+      const jsonStr = JSON.stringify(cfg);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      const url = new URL(window.location.href.split('?')[0]);
+      url.searchParams.set('cfg', b64);
+      navigator.clipboard.writeText(url.toString()).then(() => {
+        const st = document.getElementById('statusCompartilhar');
+        st.textContent = '✅ Link copiado! Qualquer pessoa que abrir esse link já verá suas alterações.';
+        st.classList.remove('hidden');
+      }).catch(() => {
+        window.prompt('Copie o link com suas alterações:', url.toString());
+      });
+    }
+
+    async function publicarNoGitHub() {
+      const token = (document.getElementById('adm-gh-token').value || '').trim();
+      const st = document.getElementById('statusPublicacaoGH');
+      const btn = document.getElementById('btnPublicarGitHub');
+      if (!token) {
+        st.className = 'text-xs font-bold rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200';
+        st.textContent = '⚠️ Cole seu GitHub Personal Access Token antes de publicar.';
+        st.classList.remove('hidden');
+        return;
+      }
+      try { localStorage.setItem(STORAGE_KEY_GH, token); } catch (_) {}
+
+      const cfg = lerFormularioParaRascunho();
+      aplicarConfiguracao(cfg);
+
+      btn.disabled = true;
+      btn.textContent = 'Publicando...';
+      st.className = 'text-xs font-bold rounded-xl px-3 py-2 bg-cyan-500/20 text-cyan-200';
+      st.textContent = '⏳ Enviando config.json atualizado para o GitHub Pages...';
+      st.classList.remove('hidden');
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/config.json`;
+        const headers = {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        // Buscar SHA atual do config.json
+        let sha = undefined;
+        const getRes = await fetch(apiUrl, { headers });
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          sha = meta.sha;
+        }
+
+        const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(cfg, null, 2) + '\n')));
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({
+            message: 'Atualizar dados do Circuito ADCSBC 2027 via Painel ADM',
+            content: contentB64,
+            sha
+          })
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        try { localStorage.removeItem(STORAGE_KEY_CFG); } catch (_) {}
+        const f = document.getElementById('faixaRascunhoAdm');
+        if (f) f.classList.add('hidden');
+
+        st.className = 'text-xs font-bold rounded-xl px-3 py-2 bg-emerald-500/20 text-emerald-200';
+        st.textContent = '✅ Publicado com sucesso! Em ~30 segundos todos os atletas já verão as alterações no link oficial.';
+      } catch (err) {
+        st.className = 'text-xs font-bold rounded-xl px-3 py-2 bg-rose-500/20 text-rose-200';
+        st.textContent = `❌ Erro ao publicar no GitHub: ${err.message} (verifique se o token tem permissão Contents: Read & Write).`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publicar no Site Agora';
+      }
+    }
+
+    // Carregar configuração: ?cfg= > localStorage > ./config.json > CONFIG_PADRAO
+    async function carregarConfiguracaoOficial() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const cfgParam = params.get('cfg');
+        if (cfgParam) {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(cfgParam))));
+          if (decoded && Array.isArray(decoded.etapas)) {
+            aplicarConfiguracao(decoded);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CFG);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.etapas)) {
+            aplicarConfiguracao(parsed);
+            mostrarFaixaAdm('✏️ Prévia ADM ativa (alterações salvas apenas neste navegador).');
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const res = await fetch(`./config.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const remoteCfg = await res.json();
+          if (remoteCfg && Array.isArray(remoteCfg.etapas)) {
+            aplicarConfiguracao(remoteCfg);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      aplicarConfiguracao(JSON.parse(JSON.stringify(CONFIG_PADRAO)));
+    }
+
+    // Atalhos de teclado + Swipe mobile
     window.addEventListener('keydown', (e) => {
+      const modalAberto = !document.getElementById('modalAdm').classList.contains('hidden');
+      if (modalAberto) {
+        if (e.key === 'Escape') fecharModalAdm();
+        return;
+      }
       if (e.key === 'ArrowRight') mudarSlide(1);
       if (e.key === 'ArrowLeft') mudarSlide(-1);
     });
 
-    // Navegação por deslize (swipe) no celular
     let toqueX = 0, toqueY = 0;
     document.addEventListener('touchstart', (e) => {
-      if (e.target.closest('#menuSlides')) return;
+      if (e.target.closest('#menuSlides') || e.target.closest('#modalAdm')) return;
       toqueX = e.changedTouches[0].screenX;
       toqueY = e.changedTouches[0].screenY;
     }, { passive: true });
     document.addEventListener('touchend', (e) => {
-      if (!toqueX || verTodos) return;
+      if (!toqueX || verTodos || !document.getElementById('modalAdm').classList.contains('hidden')) return;
       const dx = e.changedTouches[0].screenX - toqueX;
       const dy = e.changedTouches[0].screenY - toqueY;
       toqueX = 0;
@@ -1671,9 +2327,12 @@
       }
     }, { passive: true });
 
+    // Inicializar apresentação
     renderSlides();
-    renderCategorias();
-    renderSimulador();
+    carregarConfiguracaoOficial();
+    if (new URLSearchParams(window.location.search).get('adm') === '1') {
+      abrirModalAdm();
+    }
   </script>
 </body>
 </html>

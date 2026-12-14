@@ -1,0 +1,109 @@
+{
+  "ano": "2027",
+  "treinadora": "Zezé Moreira",
+  "professor": "André Gianotti",
+  "totalAtletas": "80",
+  "minimoEtapas": 4,
+  "tituloPilares": "Circuito ADCSBC em 04 Pilares",
+  "pontuacao": {
+    "p1": 100,
+    "p2": 80,
+    "p3": 65,
+    "bonus6": 50
+  },
+  "etapas": [
+    {
+      "num": 1,
+      "data": "14/03",
+      "mes": "Março 2027",
+      "nome": "Circuito TH5",
+      "selo": "TH5",
+      "seloCurto": "TH5",
+      "tipo": "th5",
+      "cor": "#FF6B35",
+      "subtitulo": "🌊 Abertura Oficial da Temporada",
+      "desc": "Abertura oficial da temporada ADCSBC 2027!",
+      "final": false
+    },
+    {
+      "num": 2,
+      "data": "08/05",
+      "mes": "Maio 2027",
+      "nome": "Circuito Ilha das Palmas",
+      "selo": "ILHA DAS PALMAS",
+      "seloCurto": "Palmas",
+      "tipo": "ilha",
+      "cor": "#00C2CB",
+      "subtitulo": "🏝️ 1ª Parada Ilha das Palmas",
+      "desc": "1ª etapa no Circuito Ilha das Palmas!",
+      "final": false
+    },
+    {
+      "num": 3,
+      "data": "25/07",
+      "mes": "Julho 2027",
+      "nome": "Circuito TH5",
+      "selo": "TH5",
+      "seloCurto": "TH5",
+      "tipo": "th5",
+      "cor": "#FF6B35",
+      "subtitulo": "⚡ Virada de Meio de Ano",
+      "desc": "Etapa de meio de temporada — momento de consolidar pontos!",
+      "final": false
+    },
+    {
+      "num": 4,
+      "data": "12/09",
+      "mes": "Setembro 2027",
+      "nome": "Circuito TH5",
+      "selo": "TH5",
+      "seloCurto": "TH5",
+      "tipo": "th5",
+      "cor": "#FF6B35",
+      "subtitulo": "🔥 Reta Decisiva do Ranking",
+      "desc": "Reta decisiva na briga pelos troféus do ano!",
+      "final": false
+    },
+    {
+      "num": 5,
+      "data": "30/10",
+      "mes": "Outubro 2027",
+      "nome": "Circuito Ilha das Palmas",
+      "selo": "ILHA DAS PALMAS",
+      "seloCurto": "Palmas",
+      "tipo": "ilha",
+      "cor": "#00C2CB",
+      "subtitulo": "🎯 Penúltima Parada do Ano",
+      "desc": "Penúltima parada — 2ª etapa Ilha das Palmas!",
+      "final": false
+    },
+    {
+      "num": 6,
+      "data": "21/11",
+      "mes": "Novembro 2027",
+      "nome": "Igor - Circuito Paulista",
+      "selo": "PAULISTA ★",
+      "seloCurto": "Igor",
+      "tipo": "igor",
+      "cor": "#FFB703",
+      "subtitulo": "🏆 Encerramento & Definição do Pódio",
+      "desc": "Encerramento da temporada e definição dos campeões 2027!",
+      "final": true
+    }
+  ],
+  "categorias": [
+    "15 a 19 anos",
+    "20 a 24 anos",
+    "25 a 29 anos",
+    "30 a 34 anos",
+    "35 a 39 anos",
+    "40 a 44 anos",
+    "45 a 49 anos",
+    "50 a 54 anos",
+    "55 a 59 anos",
+    "60 a 64 anos",
+    "65 a 69 anos",
+    "70 a 74 anos",
+    "75 anos acima"
+  ]
+}
